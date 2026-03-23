@@ -1,5 +1,6 @@
 package com.java.lista_tarefas.infrastructure.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,6 +24,7 @@ public class ListaTarefas {
     private String nomeTarefa;
     private String descricao;
     private LocalDateTime dataCriacao;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime dataExpiracao;
     private Boolean concluida;
 }

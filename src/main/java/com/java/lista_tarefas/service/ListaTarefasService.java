@@ -31,15 +31,18 @@ public class ListaTarefasService {
         return listaTarefasRepository.findByNomeTarefa(nomeTarefa);
     }
 
-    public ListaTarefas alterarTarefa(ListaTarefas tarefas, String nomeTarefa, Boolean concluida){
-        ListaTarefas t1  = listaTarefasRepository.findByNomeTarefaAndConcluida(nomeTarefa, concluida);
+    public List<ListaTarefas> listarTodas(){
+        return listaTarefasRepository.findAll();
+    }
 
-        if(Objects.isNull(t1)){
-            throw new RuntimeException("Nenhuma tarefa encontrada");
-        }
+    public ListaTarefas alterarTarefa(ListaTarefas tarefas, Long id){
+        ListaTarefas t1  = listaTarefasRepository.findById(id).orElseThrow(() -> new RuntimeException("Tarefa não encontrada"));
 
-        tarefas.setDataCriacao(LocalDateTime.now());
-        tarefas.setId(t1.getId());
-        return listaTarefasRepository.save(tarefas);
+        t1.setNomeTarefa(tarefas.getNomeTarefa());
+        t1.setDescricao(tarefas.getDescricao());
+        t1.setDataExpiracao(tarefas.getDataExpiracao());
+        t1.setConcluida(tarefas.getConcluida());
+
+        return listaTarefasRepository.save(t1);
     }
 }

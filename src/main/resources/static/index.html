@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Lista de Tarefas</title>
+</head>
+<body>
+    <header class="header">
+        <h1>Task Manager</h1>
+    </header>
+    <div class="container">
+        <h1>Lista de Tarefas</h1>
+
+        <!-- FORMULÁRIO -->
+        <div class="form-card">
+            <h2 id="titulo-form">Nova Tarefa</h2>
+
+            <input type="text" id="titulo" placeholder="Título da tarefa">
+
+            <textarea id="descricao" placeholder="Descrição"></textarea>
+
+            <div class="form-row">
+                <input type="datetime-local" id="fim">
+            </div>
+            <label class="checkbox-container">
+                <input type="checkbox" id="concluida">
+                <span>Concluída</span>
+            </label>
+            <!-- POST -->
+            <button class="btn adyod" onclick="enviarTarefa()">Adicionar Tarefa</button>
+        </div>
+        <!-- LISTA -->
+        <div class="task-list"></div>
+        <!-- MENSAGEM -->
+        <div id="mensagem" class="mensagem"></div>
+    </div>
+</body>
+<script src="app.js"></script>
+</html>

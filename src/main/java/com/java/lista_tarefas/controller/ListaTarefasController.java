@@ -11,13 +11,22 @@ import java.util.List;
 @RestController
 @RequestMapping("/listatarefas")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "*")
 public class ListaTarefasController {
 
     private final ListaTarefasService listaTarefasService;
 
-    @PostMapping
+    @PostMapping("/dados")
     public ResponseEntity<ListaTarefas> criarTarefa(@RequestBody ListaTarefas listaTarefas){
         return ResponseEntity.accepted().body(listaTarefasService.criarTarefa(listaTarefas));
+    }
+
+    @GetMapping("/buscarTarefas")
+    public ResponseEntity<List<ListaTarefas>> buscarTarefa(@RequestParam(required = false) String nomeTarefa){
+        if(nomeTarefa == null || nomeTarefa.isEmpty()){
+            return ResponseEntity.ok(listaTarefasService.listarTodas());
+        }
+        return ResponseEntity.ok().body(listaTarefasService.buscarTarefa(nomeTarefa));
     }
 
     @DeleteMapping
@@ -26,13 +35,8 @@ public class ListaTarefasController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping
-    public ResponseEntity<List<ListaTarefas>> buscarTarefa(@RequestParam String nomeTarefa){
-        return ResponseEntity.ok().body(listaTarefasService.buscarTarefa(nomeTarefa));
-    }
-
-    @PutMapping
-    public ResponseEntity<ListaTarefas> alterarTarefa(@RequestBody ListaTarefas tarefas, @RequestParam String nomeTarefa, @RequestParam Boolean concluida){
-        return ResponseEntity.accepted().body(listaTarefasService.alterarTarefa(tarefas, nomeTarefa, concluida));
+    @PutMapping("/{id}")
+    public ResponseEntity<ListaTarefas> alterarTarefa(@PathVariable Long id, @RequestBody ListaTarefas tarefas){
+        return ResponseEntity.accepted().body(listaTarefasService.alterarTarefa(tarefas, id));
     }
 }
